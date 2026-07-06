@@ -9,15 +9,21 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from app.config import load_settings
+from app.routes import cameras as cameras_routes
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    # A single shared sqlite3 connection can't be reused here: FastAPI runs
+    # sync route handlers in a threadpool, and sqlite3 connections aren't
+    # safe to use across threads. Routes open their own per-request
+    # connection instead (see app/routes/deps.py).
     app.state.settings = load_settings()
     yield
 
 
 app = FastAPI(title="Tapo Camera Dashboard", lifespan=lifespan)
 
-# Route modules register themselves via app.include_router(...) as they're
-# implemented (cameras/status, live, clips, ptz) — see app/routes/.
+app.include_router(cameras_routes.router)
+# Remaining route modules (live, clips, ptz) register themselves the same
+# way as they're implemented — see app/routes/.
