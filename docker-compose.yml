@@ -27,9 +27,9 @@ services:
     environment:
       - DB_PATH=/storage/db.sqlite
       - CAMERAS_CONFIG_PATH=/config/cameras.yaml
-    # triggered by host systemd timer via `docker compose run downloader`,
-    # OR run as its own restart-always loop with a sleep — implementer's choice,
-    # but must not busy-poll; minimum interval 5 minutes.
+    # Not started by `docker compose up` — triggered every 5 minutes by the
+    # host systemd timer in systemd/tapo-downloader.timer, which runs
+    # `docker compose run --rm downloader`. See systemd/ for install steps.
 
   nginx:
     image: nginx:alpine

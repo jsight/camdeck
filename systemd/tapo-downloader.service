@@ -1,0 +1,10 @@
+[Unit]
+Description=Tapo Camera Dashboard - clip downloader sync
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+# Adjust to wherever this repo is deployed on the Rock64.
+WorkingDirectory=/opt/tapo-dashboard
+ExecStart=/usr/bin/docker compose run --rm downloader
