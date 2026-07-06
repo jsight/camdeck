@@ -7,7 +7,12 @@
     <title>Tapo Camera Dashboard</title>
   </head>
   <body>
+    <nav id="nav">
+      <button type="button" data-view="cameras">Cameras</button>
+      <button type="button" data-view="clips">Clips</button>
+    </nav>
     <div id="app"></div>
+    <div id="clip-browser" hidden></div>
     <footer id="status-footer"></footer>
     <script type="module" src="/src/main.js"></script>
   </body>
