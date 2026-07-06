@@ -1,4 +1,3 @@
-version: "3.8"
 services:
   go2rtc:
     build: ./go2rtc
@@ -19,6 +18,10 @@ services:
 
   downloader:
     build: ./backend
+    # Excluded from the default profile so `docker compose up` never starts
+    # it — only `docker compose run --rm downloader` (used by the systemd
+    # timer) targets it explicitly, which bypasses profile restrictions.
+    profiles: ["manual"]
     command: uv run python -m downloader.sync
     volumes:
       - ./storage:/storage
