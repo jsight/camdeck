@@ -2,10 +2,18 @@
 .secrets
 .env
 config/
+cameras.yaml
+go2rtc/go2rtc.yaml
+cloudflared/config.yml
+cloudflared/*.json
 
 # SQLite ephemeral journal files (never meant for version control)
 *.sqlite-shm
 *.sqlite-wal
+
+# Runtime data (clips, thumbnails, downloader-managed db)
+storage/clips/**
+!storage/clips/.gitkeep
 
 # Python
 __pycache__/

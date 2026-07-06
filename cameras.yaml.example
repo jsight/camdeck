@@ -1,0 +1,25 @@
+# Copy to cameras.yaml and fill in real per-camera values. Never commit cameras.yaml itself —
+# it holds RTSP and cloud-account credentials in plaintext (see §10 of the spec).
+
+cameras:
+  - id: front_door
+    name: "Front Door"
+    model: "C225"                    # informational, helps debugging model-specific quirks
+    ip_address: 192.168.1.101
+    rtsp_user: camuser
+    rtsp_pass: campass
+    cloud_password: xxx              # only needed for pytapo recording download auth
+    stream_path: /stream1             # verify per camera — see spec §10 note
+    ptz_capable: false
+
+  - id: backyard
+    name: "Backyard"
+    model: "C210"                    # motorized pan/tilt model
+    ip_address: 192.168.1.102
+    rtsp_user: camuser
+    rtsp_pass: campass
+    cloud_password: xxx
+    stream_path: /stream1
+    ptz_capable: true                 # enables PTZ endpoints and Live View controls for this camera only
+
+  # ...one entry per physical camera, following the same pattern.
