@@ -10,15 +10,23 @@ services:
     build: ./backend
     volumes:
       - ./storage:/storage
+      - ./cameras.yaml:/config/cameras.yaml:ro
+    env_file: .env
     environment:
       - DB_PATH=/storage/db.sqlite
+      - CAMERAS_CONFIG_PATH=/config/cameras.yaml
     restart: unless-stopped
 
   downloader:
     build: ./backend
-    command: python -m downloader.sync
+    command: uv run python -m downloader.sync
     volumes:
       - ./storage:/storage
+      - ./cameras.yaml:/config/cameras.yaml:ro
+    env_file: .env
+    environment:
+      - DB_PATH=/storage/db.sqlite
+      - CAMERAS_CONFIG_PATH=/config/cameras.yaml
     # triggered by host systemd timer via `docker compose run downloader`,
     # OR run as its own restart-always loop with a sleep — implementer's choice,
     # but must not busy-poll; minimum interval 5 minutes.
