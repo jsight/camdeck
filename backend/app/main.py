@@ -10,6 +10,7 @@ from fastapi import FastAPI
 
 from app.config import load_settings
 from app.routes import cameras as cameras_routes
+from app.routes import ptz as ptz_routes
 
 
 @asynccontextmanager
@@ -25,5 +26,6 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="Tapo Camera Dashboard", lifespan=lifespan)
 
 app.include_router(cameras_routes.router)
-# Remaining route modules (live, clips, ptz) register themselves the same
-# way as they're implemented — see app/routes/.
+app.include_router(ptz_routes.router)
+# Remaining route modules (live, clips) register themselves the same way
+# as they're implemented — see app/routes/.
