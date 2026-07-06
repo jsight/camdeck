@@ -1,0 +1,8 @@
+[project]
+name = "tapo-dashboard-backend"
+version = "0.1.0"
+description = "Tapo Camera Dashboard backend: FastAPI app and clip downloader"
+requires-python = ">=3.12"
+dependencies = [
+    "pytapo>=3.4.18",
+]
